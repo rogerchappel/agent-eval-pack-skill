@@ -13,7 +13,8 @@
     "test": "node --test",
     "smoke": "node bin/agent-eval-pack.js --help >/dev/null && node scripts/smoke.mjs",
     "package:smoke": "node scripts/package-smoke.mjs",
-    "release:check": "npm run check && npm test && npm run build && npm run smoke && npm run package:smoke"
+    "release:check": "npm run check && npm test && npm run build && npm run smoke && npm run package:smoke",
+    "release:clean": "node scripts/release-clean.mjs"
   },
   "keywords": [
     "agent-evals",
