@@ -13,6 +13,9 @@ const HOME_PATH_PATTERNS = [
   /\/home\/[A-Za-z0-9._-]+/g
 ];
 
+const OUTCOMES = new Set(["success", "failure", "mixed", "unknown"]);
+const RISK_LEVELS = new Set(["low", "medium", "high", "unspecified"]);
+
 function section(text, heading) {
   const lines = text.split(/\r?\n/);
   const wanted = heading.toLowerCase();
@@ -164,6 +167,12 @@ export function validateEvalObject(pack, options = {}) {
       if (typeof item[key] !== "string" || item[key].trim().length === 0) {
         errors.push(`case ${index} missing ${key}.`);
       }
+    }
+    if (typeof item.outcome !== "string" || !OUTCOMES.has(item.outcome)) {
+      errors.push(`case ${index} outcome must be one of: ${[...OUTCOMES].join(", ")}.`);
+    }
+    if (typeof item.riskLevel !== "string" || !RISK_LEVELS.has(item.riskLevel)) {
+      errors.push(`case ${index} riskLevel must be one of: ${[...RISK_LEVELS].join(", ")}.`);
     }
     const validId = typeof item.id === "string" && item.id.trim().length > 0;
     if (validId && ids.has(item.id)) errors.push(`case ${index} duplicates id ${item.id}.`);
