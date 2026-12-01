@@ -32,6 +32,8 @@ test("cli rejects blank required strings and malformed tags", () => {
       expectedBehavior: "expected",
       forbiddenBehavior: "forbidden",
       rubric: "rubric",
+      outcome: "success",
+      riskLevel: "low",
       tags: ["valid", "\t", {}]
     }]
   }));

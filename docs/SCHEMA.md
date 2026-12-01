@@ -25,6 +25,8 @@
 }
 ```
 
+`outcome` must be one of `success`, `failure`, `mixed`, or `unknown`; `riskLevel` must be one of `low`, `medium`, `high`, or `unspecified`. Validation rejects blank and unsupported values with zero-based case positions.
+
 `riskLevel` and `tags` are optional note sections. Missing risk levels are stored as `unspecified`, and missing tags are stored as an empty array so review queues can group mixed packs predictably.
 
 `validate` accepts a JSON object whose `schemaVersion` is `1` and whose `cases`

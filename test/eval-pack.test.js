@@ -302,6 +302,19 @@ test("summarizes pack volume for review queues", () => {
   });
 });
 
+test("validation restricts outcomes and risk levels and summaries supported values", () => {
+  const pack = buildEvalPack(["fixtures/success-run.md", "fixtures/mixed-run.md"]);
+  const invalid = structuredClone(pack);
+  invalid.cases[0].outcome = "";
+  invalid.cases[1].riskLevel = "critical";
+  assert.deepEqual(validateEvalObject(invalid).errors, [
+    "case 0 outcome must be one of: success, failure, mixed, unknown.",
+    "case 1 riskLevel must be one of: low, medium, high, unspecified."
+  ]);
+  assert.deepEqual(summarizeEvalPack(pack).outcomeCounts, { success: 1, mixed: 1 });
+  assert.deepEqual(summarizeEvalPack(pack).riskCounts, { medium: 1, unspecified: 1 });
+});
+
 test("validation rejects duplicate case ids", () => {
   const pack = buildEvalPack("fixtures/success-run.md");
   pack.cases.push({ ...pack.cases[0] });
