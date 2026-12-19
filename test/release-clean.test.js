@@ -32,3 +32,12 @@ test('release-clean refuses to run outside a valid project checkout', () => {
     rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test('release-clean checks that the temp path remains the created directory before removal', () => {
+  const source = readFileSync(script, 'utf8');
+  assert.match(source, /const ownedCheckout = realpathSync\(checkout\)/);
+  assert.match(source, /currentRealPath !== ownedCheckout/);
+  assert.match(source, /current\.isSymbolicLink\(\)/);
+  assert.match(source, /Refusing to clean checkout outside the temporary root/);
+  assert.match(source, /Refusing to clean replaced checkout path/);
+});
