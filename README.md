@@ -2,6 +2,13 @@
 
 Package local agent run notes into reusable regression eval fixtures.
 
+## Runtime support
+
+Node.js 20 is the minimum supported runtime (`engines.node` is `>=20`). CI
+checks the complete release verification suite on Node.js 20, 22, and 24; these
+are the supported LTS/current validation targets and are updated deliberately
+when the project changes its runtime support policy.
+
 The CLI extracts scenario, inputs, expected behavior, forbidden behavior, evidence, command lines, rubric, and outcome from structured Markdown. It writes a JSON eval pack and a Markdown review brief.
 
 ## Quickstart
